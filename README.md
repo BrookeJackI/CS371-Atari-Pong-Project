@@ -4,8 +4,8 @@ Contact Info
 
 Group Members & Email Addresses:
 
-    Brooke Jackson, bija222@uky.edu
-    Myra Jones, majo286@uky.edu
+- Brooke Jackson, bija222@uky.edu
+- Myra Jones, majo286@uky.edu
 
 Versioning
 ==========
@@ -44,6 +44,16 @@ Install Instructions
     2) Terminal will say "Leaderboard page available on port 80".
     3) Go to Chrome, paste "http://localhost", and the Pong Leaderboard will appear. 
 
+Other Notes
+===========
+- Both computers must be on the same wifi or vpn network
 
+- To play a new game after one has finished, you must restart the server and connect the clients again.
 
-
+- to restart the server:
+      1) Disconnect both client winows by closing the game windows on each computer
+      2) Close the server by navigating to the server window and pressing "ctrl+c"
+      3) In the same server window enter "python pongServer.py" to restart the server
+      4) Go into both client windows and enter "python pongClient.py" 
+      5) Simply click join on the client game window on the computer in which the server is running on
+      6) In the client window that is not running the server, you must enter in the IP address of the computer that is running the Server again, once the correct IP is entered into the "Server IP" field, click join
