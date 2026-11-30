@@ -1,7 +1,7 @@
 # =================================================================================================
 # Contributing Authors:    Brooke Jackson, Myra Jones
 # Email Addresses:          bija222@uky.edu, majo286@uky.edu
-# Date:                     2026-11-19
+# Date:                     2026-11-30
 # Purpose:                  Pong game client. Connects to the server, sends the local paddle's
 #                           position, and draws the ball, opponent paddle and score the server
 #                           sends back. Also provides the start screen and "play again".
@@ -81,13 +81,13 @@ class NetConnection:
 
 
 class SharedState:
-    # Author: Brooke Jackson
+    # Author: Myra Jones
     # Purpose: Latest server state, written by the receiver thread and read by the game loop
     # Pre: None
     # Post: All access should go through self.lock
 
     def __init__(self) -> None:
-        # Author: Brooke Jackson
+        # Author: Myra Jones
         # Purpose: Initialize with an empty state
         # Pre: None
         # Post: state is None until the first update arrives; flags are False
@@ -98,7 +98,7 @@ class SharedState:
 
 
 def receiverThread(conn: NetConnection, shared: SharedState) -> None:
-    # Author: Brooke Jackson
+    # Author: Myra Jones
     # Purpose: Background thread: read server messages and keep only the newest state
     # Pre: The "start" message has already been consumed
     # Post: shared is updated until the connection ends, then shared.disconnected is True
@@ -118,7 +118,7 @@ def receiverThread(conn: NetConnection, shared: SharedState) -> None:
 # This is the main game loop.
 def playGame(screenWidth: int, screenHeight: int, paddleWidth: int, paddleHeight: int,
              playerPaddle: str, client: NetConnection) -> None:
-    # Author: Brooke Jackson
+    # Author: Brooke Jackson, Myra Jones
     # Purpose: Run the game window: handle input, send our paddle to the server, and draw the
     #          ball/opponent/score from the newest server state
     # Pre: client is connected and has received the "start" message for this game
@@ -250,14 +250,15 @@ def playGame(screenWidth: int, screenHeight: int, paddleWidth: int, paddleHeight
         clock.tick(60)
         sync += 1
 
+
+
 def joinServer(ip: str, port: str, initials: str, errorLabel: tk.Label, app: tk.Tk) -> None:
-    # Author: Brooke Jackson
+    # Author: Brooke Jackson, Myra Jones
     # Purpose: Fired when the Join button is clicked: connect, wait for an opponent, start the game
     # Pre: ip/port/initials are the raw strings from the start-screen entry boxes
     # Post: On success the start window is closed and the game runs; on failure errorLabel
     #       explains what went wrong and the start screen stays open
     def showError(text: str) -> None:
-
         # Author: Brooke Jackson
         # Purpose: Show a message in the start window
         # Pre: None
@@ -297,6 +298,7 @@ def joinServer(ip: str, port: str, initials: str, errorLabel: tk.Label, app: tk.
     app.withdraw()
     playGame(start["w"], start["h"], start["pw"], start["ph"], start["side"], conn)
     app.quit()
+
 
 # This displays the opening screen, you don't need to edit this (but may if you like)
 def startScreen() -> None:
